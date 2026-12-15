@@ -1,4 +1,4 @@
-**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo)
+**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo) · [pi-ui-edit](https://github.com/k03mad/pi-ui-edit)
 
 # Pi Cmd Btw
 
