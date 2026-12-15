@@ -1,4 +1,4 @@
-**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-background](https://github.com/k03mad/pi-tool-background) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo) · [pi-ui-edit](https://github.com/k03mad/pi-ui-edit)
+**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-background](https://github.com/k03mad/pi-tool-background) · [pi-tool-recall](https://github.com/k03mad/pi-tool-recall) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo) · [pi-ui-edit](https://github.com/k03mad/pi-ui-edit)
 
 # Pi Cmd Btw
 
@@ -28,4 +28,4 @@ Ask another `/btw` question to replace the answer. Run `/btw` on its own or send
 
 ## Acknowledgments
 
-Inspired by [pi-lean-btw](https://github.com/awesamarth/pi-lean-btw) by [Samarth Saxena (@awesamarth)](https://github.com/awesamarth).
+Inspired by [@awesamarth](https://github.com/awesamarth)’s [pi-lean-btw](https://github.com/awesamarth/pi-lean-btw).
