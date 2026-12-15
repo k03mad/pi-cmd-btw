@@ -1,0 +1,27 @@
+**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo)
+
+# Pi Cmd Btw
+
+Ask [Pi](https://pi.dev) a quick question without interrupting the agent or adding another turn to the chat.
+
+![Pi answering a side question about AbortController and AbortSignal while reviewing the extension](./screenshot.png)
+
+## Install
+
+```bash
+pi install npm:@k03mad/pi-cmd-btw
+```
+
+## Features
+
+- See a brief Markdown answer above the editor while the main task continues.
+- Ask about the current task or draw on the model’s general knowledge. No tools run and no new files are read.
+- Keep the question and answer out of the main conversation. Pi still counts the separate model request in session usage.
+
+## Usage
+
+```text
+/btw What is the difference between AbortController and AbortSignal?
+```
+
+Ask another `/btw` question to replace the answer. Run `/btw` on its own or send your next message to dismiss the answer and cancel any pending request.
