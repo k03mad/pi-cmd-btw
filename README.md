@@ -1,10 +1,10 @@
-**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo) · [pi-ui-edit](https://github.com/k03mad/pi-ui-edit)
+**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-tool-background](https://github.com/k03mad/pi-tool-background) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo) · [pi-ui-edit](https://github.com/k03mad/pi-ui-edit)
 
 # Pi Cmd Btw
 
 Ask [Pi](https://pi.dev) a quick question without interrupting the agent or adding another turn to the chat.
 
-![Pi answering a side question about AbortController and AbortSignal while reviewing the extension](./screenshot.png)
+![Pi explaining AbortController and AbortSignal above the editor while working on search cancellation](./screenshot.png)
 
 ## Install
 
@@ -25,3 +25,7 @@ pi install npm:@k03mad/pi-cmd-btw
 ```
 
 Ask another `/btw` question to replace the answer. Run `/btw` on its own or send your next message to dismiss the answer and cancel any pending request.
+
+## Acknowledgments
+
+Inspired by [pi-lean-btw](https://github.com/awesamarth/pi-lean-btw) by [Samarth Saxena (@awesamarth)](https://github.com/awesamarth).
