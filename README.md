@@ -2,7 +2,8 @@
   <strong><code>btw</code></strong> · <a href="https://github.com/k03mad/pi-cmd-context">context</a>
   │ <a href="https://github.com/k03mad/pi-tool-background">background</a> · <a href="https://github.com/k03mad/pi-tool-recall">recall</a> · <a href="https://github.com/k03mad/pi-tool-todo">todo</a>
   │ <a href="https://github.com/k03mad/pi-ui-bell">bell</a> · <a href="https://github.com/k03mad/pi-ui-edit">edit</a> · <a href="https://github.com/k03mad/pi-ui-timer">timer</a>
-  │ <a href="https://github.com/k03mad/pi-session-name">session-name</a> · <a href="https://github.com/k03mad/pi-session-temp">session-temp</a> · <a href="https://github.com/k03mad/pi-openai-fast">openai-fast</a>
+  │ <a href="https://github.com/k03mad/pi-session-name">name</a> · <a href="https://github.com/k03mad/pi-session-temp">temp</a>
+  │ <a href="https://github.com/k03mad/pi-openai-fast">fast</a>
 </p>
 
 # Pi Cmd Btw
