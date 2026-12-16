@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3]
+
+### Changed
+
+- Simplified how `/btw` handles blocked images in conversation history and clears active requests.
+
 ## [0.1.2]
 
 ### Changed

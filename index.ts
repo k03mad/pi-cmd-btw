@@ -10,44 +10,32 @@ const instruction = `Answer this side question briefly in the user's language. T
 Use the conversation for context and your general knowledge.
 Do not use tools. If you lack sufficient information about the current task, say so rather than guessing.`;
 
-const conversation = (
-  ctx: ExtensionContext,
-  blockImages: boolean,
-): ReturnType<typeof convertToLlm> => {
-  const {messages} = ctx.sessionManager.buildSessionProjection();
-  const history = convertToLlm(messages);
+type Message = ReturnType<typeof convertToLlm>[number];
 
-  if (!blockImages) {
-    return history;
+const hideImages = (message: Message): Message => {
+  if (
+    (message.role !== 'user' && message.role !== 'toolResult') ||
+    typeof message.content === 'string'
+  ) {
+    return message;
   }
 
-  return history.map(message => {
-    if (
-      (message.role !== 'user' && message.role !== 'toolResult') ||
-      typeof message.content === 'string'
-    ) {
-      return message;
-    }
+  const content = message.content.map(part =>
+    part.type === 'image' ? {type: 'text' as const, text: 'Image reading is disabled.'} : part,
+  );
 
-    const content = message.content.map(part =>
-      part.type === 'image' ? {type: 'text' as const, text: 'Image reading is disabled.'} : part,
-    );
-
-    return {...message, content};
-  });
+  return {...message, content};
 };
 
 export default (pi: ExtensionAPI): void => {
   let current: AbortController | undefined;
 
   const clear = (ctx: ExtensionContext): void => {
-    if (!current) {
-      return;
+    if (current) {
+      current.abort();
+      current = undefined;
+      ctx.ui.setWidget(widgetKey, undefined);
     }
-
-    current.abort();
-    current = undefined;
-    ctx.ui.setWidget(widgetKey, undefined);
   };
 
   pi.on('input', (_event, ctx) => clear(ctx));
@@ -67,7 +55,12 @@ export default (pi: ExtensionAPI): void => {
 
     try {
       show(ctx, question, '…');
-      const messages = conversation(ctx, pi.getSettings().images?.blockImages ?? false);
+
+      const history = convertToLlm(sessionManager.buildSessionProjection().messages);
+
+      const messages = pi.getSettings().images?.blockImages
+        ? history.map(message => hideImages(message))
+        : history;
 
       messages.push({
         role: 'user',
