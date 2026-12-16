@@ -1,13 +1,13 @@
-# Pi Cmd Btw
-
-Ask [Pi](https://pi.dev) a quick question without interrupting the agent or adding another turn to the chat.
-
 <p align="center">
   <strong><code>btw</code></strong> · <a href="https://github.com/k03mad/pi-cmd-context">context</a>
   │ <a href="https://github.com/k03mad/pi-tool-background">background</a> · <a href="https://github.com/k03mad/pi-tool-recall">recall</a> · <a href="https://github.com/k03mad/pi-tool-todo">todo</a>
   │ <a href="https://github.com/k03mad/pi-ui-bell">bell</a> · <a href="https://github.com/k03mad/pi-ui-edit">edit</a> · <a href="https://github.com/k03mad/pi-ui-timer">timer</a>
   │ <a href="https://github.com/k03mad/pi-session-name">session-name</a>
 </p>
+
+# Pi Cmd Btw
+
+Ask [Pi](https://pi.dev) a quick question without interrupting the agent or adding another turn to the chat.
 
 ![Pi explaining AbortController and AbortSignal above the editor while working on search cancellation](./screenshot.png)
 
