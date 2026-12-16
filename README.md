@@ -11,7 +11,7 @@
 
 Ask [Pi](https://pi.dev) a quick question without interrupting the current task.
 
-![Pi explaining AbortController and AbortSignal above the editor while working on search cancellation](./screenshot.png)
+![Pi explaining AbortController and AbortSignal above the editor while working on search cancellation](./screenshot.svg)
 
 ## Install
 

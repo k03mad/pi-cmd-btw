@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-cmd-btw",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Ask a side question in Pi without interrupting the current task",
   "keywords": [
     "btw",
@@ -50,6 +50,6 @@
     "extensions": [
       "./index.ts"
     ],
-    "image": "https://raw.githubusercontent.com/k03mad/pi-cmd-btw/master/screenshot.png"
+    "image": "https://raw.githubusercontent.com/k03mad/pi-cmd-btw/master/screenshot.svg"
   }
 }
