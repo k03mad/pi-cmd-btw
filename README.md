@@ -1,8 +1,13 @@
-**`pi-cmd-btw`** · [pi-cmd-context](https://github.com/k03mad/pi-cmd-context) · [pi-session-name](https://github.com/k03mad/pi-session-name) · [pi-tool-background](https://github.com/k03mad/pi-tool-background) · [pi-tool-recall](https://github.com/k03mad/pi-tool-recall) · [pi-tool-todo](https://github.com/k03mad/pi-tool-todo) · [pi-ui-bell](https://github.com/k03mad/pi-ui-bell) · [pi-ui-edit](https://github.com/k03mad/pi-ui-edit) · [pi-ui-timer](https://github.com/k03mad/pi-ui-timer)
-
 # Pi Cmd Btw
 
 Ask [Pi](https://pi.dev) a quick question without interrupting the agent or adding another turn to the chat.
+
+<p align="center">
+  <strong><code>btw</code></strong> · <a href="https://github.com/k03mad/pi-cmd-context">context</a>
+  │ <a href="https://github.com/k03mad/pi-tool-background">background</a> · <a href="https://github.com/k03mad/pi-tool-recall">recall</a> · <a href="https://github.com/k03mad/pi-tool-todo">todo</a>
+  │ <a href="https://github.com/k03mad/pi-ui-bell">bell</a> · <a href="https://github.com/k03mad/pi-ui-edit">edit</a> · <a href="https://github.com/k03mad/pi-ui-timer">timer</a>
+  │ <a href="https://github.com/k03mad/pi-session-name">session-name</a>
+</p>
 
 ![Pi explaining AbortController and AbortSignal above the editor while working on search cancellation](./screenshot.png)
 
