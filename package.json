@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-cmd-btw",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Ask a side question in Pi without interrupting the current task",
   "keywords": [
     "btw",
@@ -37,7 +37,7 @@
     "husky": "9.1.7",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
