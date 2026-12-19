@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-cmd-btw",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Ask a side question in Pi without interrupting the current task",
   "keywords": [
     "btw",
