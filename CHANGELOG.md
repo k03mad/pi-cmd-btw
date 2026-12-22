@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.8]
+
+### Fixed
+
+- `/btw` now marks replies cut short by the model’s token limit and keeps any partial answer.
+
 ## [0.1.7]
 
 ### Changed

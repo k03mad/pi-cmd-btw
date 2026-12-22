@@ -102,7 +102,12 @@ export default (pi: ExtensionAPI): void => {
         .join('\n')
         .trim();
 
-      show(ctx, question, text || 'No answer');
+      if (reply.stopReason === 'length') {
+        const warning = '⚠ Response truncated: token limit reached.';
+        show(ctx, question, text ? `${text}\n\n${warning}` : warning);
+      } else {
+        show(ctx, question, text || 'No answer');
+      }
     } catch (err) {
       if (!signal.aborted) {
         show(ctx, question, err instanceof Error ? err.message : String(err), 'error');
