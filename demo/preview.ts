@@ -1,19 +1,21 @@
 import type {ExtensionAPI} from '@earendil-works/pi-coding-agent';
 
-import {show} from '../app/widget.ts';
+import {openChat} from '../app/chat.ts';
 
 export default (pi: ExtensionAPI): void => {
   pi.on('session_start', (_event, ctx) => {
-    show(
+    const initial = 'What’s the difference between AbortController and AbortSignal?';
+
+    openChat(
       ctx,
-      'What’s the difference between AbortController and AbortSignal?',
-      [
-        '**AbortController** cancels an operation. **AbortSignal** tells the operation when to stop.',
-        '',
-        '- Pass `controller.signal` to `fetch` when the search starts.',
-        '- Call `controller.abort()` when the next query arrives.',
-        '- Check `signal.aborted` before updating the results.',
-      ].join('\n'),
+      initial,
+      question =>
+        Promise.resolve(
+          question === initial
+            ? '**AbortController** cancels an operation. **AbortSignal** tells it when to stop.\n\nPass `controller.signal` to `fetch` when the search starts.'
+            : 'Call `controller.abort()` when the query changes. Check `signal.aborted` before updating the results.',
+        ),
+      new AbortController(),
     );
   });
 };

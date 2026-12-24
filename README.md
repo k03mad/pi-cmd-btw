@@ -7,9 +7,9 @@
 
 # [Pi Cmd Btw](https://pi.dev/packages/@k03mad/pi-cmd-btw)
 
-Ask [Pi](https://pi.dev) a quick question without interrupting the current task.
+Open a temporary side chat in [Pi](https://pi.dev) without interrupting the current task.
 
-![Pi explaining AbortController and AbortSignal above the editor while working on search cancellation](https://raw.githubusercontent.com/k03mad/pi-cmd-btw/master/screenshot.svg)
+![A side chat about AbortController and a follow-up question about cancelling a search](https://raw.githubusercontent.com/k03mad/pi-cmd-btw/master/screenshot.svg)
 
 ## Install
 
@@ -17,20 +17,16 @@ Ask [Pi](https://pi.dev) a quick question without interrupting the current task.
 pi install npm:@k03mad/pi-cmd-btw
 ```
 
-## Features
-
-- A brief Markdown answer appears above the editor.
-- Pi uses the conversation and the model’s own knowledge without running tools or reading new files.
-- The question and answer stay out of the main chat. The separate request still counts toward session usage.
-
 ## Usage
+
+Run `/btw` to open a side chat, or include your first question:
 
 ```text
 /btw What is the difference between AbortController and AbortSignal?
 ```
 
-Ask another `/btw` question to replace the answer. Run `/btw` on its own or send your next message to dismiss the answer and cancel any pending request.
+Type follow-ups directly in the window. Scroll with **PgUp** and **PgDn**, or use the mouse wheel over the window in fullscreen mode. **Esc** cancels any pending request and discards the chat.
 
-## Acknowledgments
+Each `/btw` starts with a snapshot of the main conversation, without earlier side chats. Pi answers without using tools. Side messages stay out of the main chat, but requests count toward session usage.
 
-Inspired by [@awesamarth](https://github.com/awesamarth)’s [pi-lean-btw](https://github.com/awesamarth/pi-lean-btw).
+In RPC mode, `/btw question` still shows a single answer. Run `/btw` to dismiss it.

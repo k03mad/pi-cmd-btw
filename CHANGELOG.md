@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0]
+
+### Changed
+
+- In the terminal, `/btw` now opens a temporary side chat. Start with `/btw question` or type your first question in the window. Ask follow-ups until you press Esc to cancel any pending reply and discard the chat.
+- Answers stream as they arrive. Scroll with PgUp and PgDn or use the mouse wheel in fullscreen mode.
+
 ## [0.1.8]
 
 ### Fixed
