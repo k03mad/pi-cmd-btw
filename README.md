@@ -25,7 +25,11 @@ Run `/btw` to open a side chat, or include your first question:
 /btw What is the difference between AbortController and AbortSignal?
 ```
 
-Type follow-ups directly in the window. Scroll with **PgUp** and **PgDn**, or use the mouse wheel over the window in fullscreen mode. **Esc** cancels any pending request and discards the chat.
+Type or paste multiple lines in the window. **Shift+Enter** or **Ctrl+J** adds a line; **Enter** sends the message.
+
+- **PgUp** and **PgDn** scroll the chat. In fullscreen mode, you can also scroll with the mouse wheel and drag to copy selected text.
+- **Ctrl+X** copies the selection in fullscreen mode. With nothing selected, it copies the entire side chat, including messages scrolled out of view but not the unsent draft.
+- **Esc** cancels any pending request and discards the chat.
 
 Each `/btw` starts with a snapshot of the main conversation, without earlier side chats. Pi answers without using tools. Side messages stay out of the main chat, but requests count toward session usage.
 

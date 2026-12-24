@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0]
+
+### Added
+
+- Type or paste multiline questions in `/btw`. Shift+Enter or Ctrl+J adds a line, and Enter sends the message.
+- Ctrl+X copies the selected text in fullscreen mode. With nothing selected, it copies the entire side chat without the unsent draft.
+
+### Fixed
+
+- Selecting text in the fullscreen `/btw` window no longer includes the window borders or text from the main chat behind it.
+
 ## [0.2.0]
 
 ### Changed

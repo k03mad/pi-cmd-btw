@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-cmd-btw",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Open a temporary side chat in Pi without interrupting the current task",
   "keywords": [
     "btw",
