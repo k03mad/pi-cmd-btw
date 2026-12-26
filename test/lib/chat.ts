@@ -99,7 +99,8 @@ test('side chat handles draft input, scrolls the transcript and closes on cancel
   const controller = new AbortController();
   const ctx = {ui: {custom}} as unknown as ExtensionContext;
   const screen = new TuiMainScreen({rows: 18, columns: 90} as Terminal);
-  screen.requestRender = t.mock.fn();
+  const redraw = t.mock.fn<() => void>();
+  screen.requestRender = redraw;
 
   const keys = {
     getKeys: (): string[] => ['ctrl+x'],
@@ -110,7 +111,7 @@ test('side chat handles draft input, scrolls the transcript and closes on cancel
 
   const ask = t.mock.fn((_q: string, update?: (s: string) => void) => {
     update?.('partial');
-    return Promise.resolve('answer\n\n'.repeat(20));
+    return Promise.resolve(Array.from({length: 20}, (_, i) => `answer-${i}`).join('\n\n'));
   });
 
   await openChat(ctx, '', ask, controller);
@@ -127,14 +128,38 @@ test('side chat handles draft input, scrolls the transcript and closes on cancel
   chat.handleInput('\r');
   assert.match(render(), /Answering/u);
   await setImmediate();
-  assert.match(render(), /answer/u);
+  const bottom = render();
+  assert.match(bottom, /PgUp/u);
+  assert.match(bottom, /answer-19/u);
   chat.handleInput('tui.select.pageUp');
-  assert.match(render(), /PgUp/u);
+  const earlier = render();
+  assert.match(earlier, /answer-14/u);
+  assert.doesNotMatch(earlier, /answer-19/u);
   chat.handleInput('tui.select.pageDown');
+  assert.match(render(), /answer-19/u);
   assert.equal(chat.handleMouse({type: 'move'}), undefined);
   assert.deepEqual(chat.handleMouse({type: 'wheel', wheelDelta: -2}), {handled: true});
+  assert.doesNotMatch(render(), /answer-19/u);
+  assert.match(render(), /answer-18/u);
   chat.handleMouse({type: 'wheel'});
+  const pending = Promise.withResolvers<string>();
+  ask.mock.mockImplementationOnce(() => pending.promise);
+  chat.handleInput('x');
+  chat.handleInput('\r');
+  assert.equal(ask.mock.callCount(), 2);
+  assert.equal(done.mock.callCount(), 0);
   chat.handleInput('tui.select.cancel');
+  assert.ok(controller.signal.aborted);
+
+  assert.deepEqual(
+    done.mock.calls.map(call => call.arguments),
+    [[null]],
+  );
+
+  const calls = redraw.mock.callCount();
+  pending.resolve('late reply');
+  await setImmediate();
+  assert.equal(redraw.mock.callCount(), calls);
   chat.dispose();
   assert.equal(done.mock.callCount(), 1);
 });

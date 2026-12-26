@@ -23,7 +23,7 @@ test('isolates side turns, redacts images, disables tools, reports usage and str
     ),
   );
 
-  const messages = [
+  let messages = [
     {role: 'user', content: 'first'},
     {
       role: 'user',
@@ -33,6 +33,13 @@ test('isolates side turns, redacts images, disables tools, reports usage and str
       ],
     },
     {role: 'assistant', content: [{type: 'text', text: 'ok'}]},
+    {
+      role: 'toolResult',
+      content: [
+        {type: 'text', text: 'output'},
+        {type: 'image', data: 'tool-secret'},
+      ],
+    },
   ];
 
   const pi = {
@@ -51,6 +58,7 @@ test('isolates side turns, redacts images, disables tools, reports usage and str
   assert.ok(ask);
   const update = t.mock.fn();
   assert.equal(await ask('one', update), 'AB');
+  messages = [{role: 'user', content: 'updated main conversation'}];
   await ask('two');
 
   assert.deepEqual(
@@ -67,9 +75,13 @@ test('isolates side turns, redacts images, disables tools, reports usage and str
     object,
   ];
 
-  assert.equal(context.messages.length, 6);
-  assert.doesNotMatch(JSON.stringify(context), /secret/u);
-  assert.match(context.messages[3]?.content ?? '', /Do not use tools[\s\S]*one/u);
+  assert.equal(context.messages.length, 7);
+  assert.doesNotMatch(JSON.stringify(context), /secret|updated main conversation/u);
+  const hidden = {type: 'text', text: 'Image reading is disabled.'};
+  assert.deepEqual(context.messages[1]?.content, [hidden, {type: 'text', text: 'hi'}]);
+  assert.deepEqual(context.messages[3]?.content, [{type: 'text', text: 'output'}, hidden]);
+  assert.match(context.messages[4]?.content ?? '', /Do not use tools[\s\S]*one/u);
+  assert.match(JSON.stringify(context.messages[5]), /AB/u);
   assert.equal(context.messages.at(-1)?.content, 'two');
 
   assert.deepEqual(options, {
@@ -81,6 +93,15 @@ test('isolates side turns, redacts images, disables tools, reports usage and str
   });
 
   assert.equal(appendUsage.mock.callCount(), 2);
+  const reopened = createAsk(pi, ctx, t.signal);
+  assert.ok(reopened);
+  await reopened('three');
+  const third = stream.mock.calls[2];
+  assert.ok(third);
+  const [, next] = third.arguments as unknown as [unknown, typeof context];
+  assert.equal(next.messages.length, 2);
+  assert.deepEqual(next.messages[0], messages[0]);
+  assert.match(next.messages[1]?.content ?? '', /three$/u);
 });
 
 test('propagates errors and aborts, reports empty and truncated answers', async t => {
