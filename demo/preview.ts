@@ -1,6 +1,6 @@
 import type {ExtensionAPI} from '@earendil-works/pi-coding-agent';
 
-import {openChat} from '../app/chat.ts';
+import {openChat} from '../app/lib/chat.ts';
 
 export default (pi: ExtensionAPI): void => {
   pi.on('session_start', (_event, ctx) => {

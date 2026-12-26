@@ -1,8 +1,8 @@
 import type {ExtensionAPI, ExtensionContext} from '@earendil-works/pi-coding-agent';
 import {replaceControlCharacters, stripTerminalSequences} from '@earendil-works/pi-tui';
 
-import {type Ask, createAsk} from './app/ask.ts';
-import {openChat} from './app/chat.ts';
+import {type Ask, createAsk} from './lib/ask.ts';
+import {openChat} from './lib/chat.ts';
 
 // RPC clients only support the original single-answer widget
 const showOnce = async (

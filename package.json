@@ -17,7 +17,6 @@
   },
   "files": [
     "app",
-    "index.ts",
     "CHANGELOG.md"
   ],
   "type": "module",
@@ -48,7 +47,7 @@
   },
   "pi": {
     "extensions": [
-      "./index.ts"
+      "./app/index.ts"
     ],
     "image": "https://raw.githubusercontent.com/k03mad/pi-cmd-btw/master/screenshot.svg"
   }
