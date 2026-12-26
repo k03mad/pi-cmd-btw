@@ -38,12 +38,7 @@ export const limitSelection = (
   const screen = tui as unknown as Screen;
   const {getSelectionBounds, getSelectionColumns} = screen;
 
-  if (
-    typeof getSelectionBounds !== 'function' ||
-    typeof getSelectionColumns !== 'function' ||
-    Object.hasOwn(screen, 'getSelectionBounds') ||
-    Object.hasOwn(screen, 'getSelectionColumns')
-  ) {
+  if (Object.hasOwn(screen, 'getSelectionBounds') || Object.hasOwn(screen, 'getSelectionColumns')) {
     return;
   }
 

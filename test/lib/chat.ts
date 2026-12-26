@@ -38,15 +38,6 @@ test('copies the conversation or active selection, reports failures and clears f
 
   const bounds = {row: 0, col: 0, width: 100, height: 20};
 
-  t.mock.method(
-    TuiAltScreen.prototype as unknown as {getSelectionBounds: () => unknown},
-    'getSelectionBounds',
-    () => ({
-      start: {row: 0, col: 0},
-      end: {row: 12, col: 50},
-    }),
-  );
-
   await openChat(
     ctx,
     'first',
@@ -73,8 +64,9 @@ test('copies the conversation or active selection, reports failures and clears f
   await setImmediate();
   assert.equal(clipboard[0], 'You:\nfirst');
   assert.match(render(), /Chat copied/u);
-  Object.assign(screen, {selectionAnchor: {row: 1, col: 5}});
-  assert.equal(Reflect.get(screen, 'getSelectionBounds').call(screen).clip.left, 2);
+  screen['selectionAnchor'] = {row: 1, col: 5};
+  screen['selectionFocus'] = {row: 12, col: 50};
+  assert.equal(screen['getSelectionBounds']().clip.left, 2);
   t.mock.timers.tick(2000);
   assert.match(render(), /alt\+c copy/u);
   pending.resolve('ok');
